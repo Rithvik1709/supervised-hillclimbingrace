@@ -2,7 +2,7 @@
   <img src="demo/demo.gif" alt="Demo" width="600" />
 </p>
 
-# 🧠 Hill Climb Racing AI — Vision-Based Driving Agent
+# Hill Climb Racing AI — Vision-Based Driving Agent
 
 This project implements a **supervised deep learning system** that learns to autonomously control a vehicle in the *Countryside* level of **Hill Climb Racing**.  
 Using computer vision and a convolutional neural network (CNN), the model observes raw gameplay frames and predicts the correct driving action in real time — mimicking human input.
@@ -19,11 +19,11 @@ It effectively performs **behavioral cloning** — learning to replicate the dri
 
 The pipeline for this project consists of these key stages, from data collection to deployment:
 
-### 1. 🎮 Data Capture  
+### 1.  Data Capture  
 Gameplay frames are recorded from the Countryside level using a custom frame-grabbing script. Each frame is automatically paired with the corresponding **keyboard input** (accelerate, brake, or no action).  
 To prevent bias and irrelevant learning, all non-gameplay elements such as **fuel bars, coins, score counters, and pedals** are **blacked out**.
 
-### 2. 🧹 Preprocessing  
+### 2.  Preprocessing  
 Captured frames are resized to **64×64 RGB images** to reduce computation while retaining enough detail for decision-making. The dataset is then saved as a compressed `.npz` archive for efficient loading.
 
 ```python
@@ -31,7 +31,7 @@ data = np.load("hcr_dataset.npz")
 X, y = data["X"], data["y"]
 ```
 
-### 3. 🧠 Model Training
+### 3.  Model Training
 A Convolutional Neural Network (CNN) was designed and trained using TensorFlow/Keras.
 The architecture balances simplicity and efficiency, using only 7 layers — sufficient for pattern recognition without overfitting.
 
@@ -55,7 +55,7 @@ Once trained, the model can be connected to a screen-capture overlay system that
 5. Displays an overlay showing predicted action, FPS, and confidence
 6. This allows the AI to autonomously play the game, reacting to slopes, fuel tanks, and obstacles.
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 ├── model/
@@ -70,7 +70,7 @@ Once trained, the model can be connected to a screen-capture overlay system that
 └── README.md
 ```
 
-## 📊 Dataset
+##  Dataset
 
 **Dataset name:** Hill Climb Racing AI Dataset - Countryside
 
@@ -84,16 +84,16 @@ Each frame is labeled with one of three possible driving actions:
 | **1** | Brake       |
 | **2** | None        |
 
-📦 **File:** `hcr_dataset.npz`
+ **File:** `hcr_dataset.npz`
 - `X` → `(29278, 64, 64, 3)` — RGB gameplay frames  
 - `y` → `(29278,)` — integer labels (0–2)
 
 All UI elements such as **fuel bar, pedals, score, coins, and timers** are blacked out to avoid distracting features and ensure consistent learning.
 
-👉 **I have uploaded the dataset here:** https://www.kaggle.com/datasets/fahzainsaiyed/hill-climb-racing-gameplay-countryside
+ **find the dataset here:** https://www.kaggle.com/datasets/fahzainsaiyed/hill-climb-racing-gameplay-countryside
 
 
-## 🧩 Model
+##  Model
 
 **Model name:** Hill Climb Racing AI Model (Countryside)
 
@@ -110,15 +110,15 @@ A small and efficient CNN trained from scratch to predict driving actions based 
 | 7 | Dense | 3 neurons, Softmax (ACCEL, BRAKE, NONE) |
 
 
-👉 **I have uploaded the model here:** https://www.kaggle.com/models/fahzainsaiyed/hillclimber
+ **find the model here:** https://www.kaggle.com/models/fahzainsaiyed/hillclimber
 
 
-### 🚀 Usage
+###  Usage
 
 You have **two ways** to use this project — either **run the pre-trained model immediately** or **train your own model from scratch** using the provided tools.
 
 
-### 🧩 Option 1 — Run Pre-Trained Model (Quick Start)
+###  Option 1 — Run Pre-Trained Model (Quick Start)
 
 If you just want to see the AI in action:
 
@@ -134,13 +134,13 @@ The model (best_model.h5) will automatically load and start controlling the game
 - It presses keys to play autonomously.
 - On-screen overlay displays FPS, latency, and prediction info.
 
-✅ No extra setup needed. Everything required to run the model is already included.
+ No extra setup needed. Everything required to run the model is already included.
 
-### ⚙️ Option 2 — Train Your Own Model
+###  Option 2 — Train Your Own Model
 
 If you want to retrain the model using your own gameplay, follow these steps:
 
-1️⃣ Capture Data
+1️ Capture Data
 Run the data capture script while playing Hill Climb Racing:
 ```bash
 python scripts/datacapture.py
@@ -149,14 +149,14 @@ python scripts/datacapture.py
 This records gameplay frames and logs your key inputs.
 All raw images will be saved into a hcr_data/ folder.
 
-2️⃣ Clean & Mask Frames
+2️ Clean & Mask Frames
 After collecting frames, preprocess them to remove HUD elements (fuel bar, coins, score, pedals, etc.) by blacking them out:
 ```bash
 python scripts/cleanerfilter.py
 ```
 This produces masked gameplay frames in hcr_data_masked/.
 
-3️⃣ Build the Dataset
+3️ Build the Dataset
 Convert the preprocessed images into a compressed NumPy dataset:
 ```bash
 python scripts/loadandsave.py
@@ -169,7 +169,7 @@ containing:
 X: preprocessed images (shape (N, 64, 64, 3))
 y: driving action labels (0, 1, 2)
 
-4️⃣ Train the Model
+4️ Train the Model
 Train the CNN on your dataset:
 ```bash
 python scripts/splitandtrain.py
@@ -184,7 +184,7 @@ Save:
 best_model.h5 — best validation accuracy
 final_model.h5 — last trained model
 
-5️⃣ Run Your Trained Model
+5️ Run Your Trained Model
 
 Finally, launch the agent with your custom-trained model:
 ```bash
